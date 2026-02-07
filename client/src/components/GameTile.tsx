@@ -88,7 +88,7 @@ export function GameTile({ game }: GameTileProps) {
       </div>
 
       {/* OVERLAY: CONFIDENCE (Top Center - Yellow Box) */}
-      <div className="absolute top-4 left-1/2 -translate-x-1/2 z-20">
+      <div className="absolute top-[22%] left-1/2 -translate-x-1/2 z-20">
           <div className="bg-yellow-300 text-black px-3 py-1 transform rotate-1 border-2 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] flex flex-col items-center leading-none">
             <span className="text-[10px] font-bold uppercase tracking-widest mb-0.5">CONFIDENCE</span>
             <span className="text-2xl font-black">{game.confidence}%</span>
