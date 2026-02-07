@@ -1,5 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { GameTile } from "@/components/GameTile";
+import { GameTileTemplate } from "@/components/GameTileTemplate";
 import { apiFetch } from "@/lib/api";
 import { ChevronLeft, ChevronRight, Calendar, Settings, Users } from "lucide-react";
 import { useState } from "react";
@@ -99,11 +100,12 @@ export default function GamesPage() {
           )}
 
           {!isLoading && !error && games.length === 0 && (
-            <div className="text-center py-16" data-testid="text-no-data">
-              <p className="text-lg font-bold text-gray-300">No data available</p>
-              <p className="text-xs text-gray-400 mt-2">
+            <div data-testid="text-no-data">
+              <p className="text-xs text-gray-400 text-center mb-4">
                 {data?.message || "No games found for this date"}
               </p>
+              <GameTileTemplate index={0} />
+              <GameTileTemplate index={1} />
             </div>
           )}
 
