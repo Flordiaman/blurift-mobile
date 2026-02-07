@@ -1,0 +1,148 @@
+Goal: Build a full working web app (mobile-first PWA) with database + APIs + job workflow, designed to be exported and run on a Windows home server. Offline “engine” will be wired later via API/worker boundary.
+
+Non-negotiables
+
+Portable self-hosting
+
+Must run with npm install && npm run build && npm start
+
+No Replit-only services required (no Replit DB, no Replit auth, no Replit storage assumptions)
+
+Single repo, two parts
+
+client/ (React/Vite PWA)
+
+server/ (Node/Express API)
+
+Database
+
+Use SQLite by default (file-based) for easiest Windows hosting
+
+Use Prisma (preferred) or Drizzle migrations
+
+DB file path must be configurable via env var (DB_PATH)
+
+Clear boundary for offline engine
+
+App server writes “jobs” to DB
+
+Offline engine (future) will read jobs and write results back
+
+Do NOT bake ML/LLM into the web server
+
+Features to implement (MVP but real)
+1) Auth (simple)
+
+Email/password login
+
+Roles: admin, user
+
+Admin can view all jobs/results; user sees own
+
+Use JWT cookie sessions or secure httpOnly cookie (no 3rd-party auth)
+
+2) Projects
+
+Create projects (e.g., “UM CV”, “MCDS”, etc.)
+
+Each project has name + description
+
+Dashboard lists projects with a simple metric (counts of jobs, last run, etc.)
+
+3) Upload-based predictions workflow (core)
+
+In the UI, user selects a project and uploads a file:
+
+Accept: .csv and .json (PDF later)
+
+Store original file on disk in server/uploads/ (path configurable)
+
+Create a “job” record in DB
+
+Job statuses: queued | running | complete | failed
+
+For now, server can generate mock results (X values) to prove full flow works end-to-end
+
+4) Results + history UI (mobile-first)
+
+Jobs list (filter by project, status)
+
+Job details page:
+
+metadata, timestamps, status
+
+results panel (can be placeholder now)
+
+Clean mobile UI, installable PWA
+
+API contract (must match)
+
+POST /api/auth/register (admin only or open for v1)
+
+POST /api/auth/login
+
+POST /api/auth/logout
+
+GET /api/me
+
+GET /api/projects
+
+POST /api/projects
+
+GET /api/projects/:id
+
+POST /api/jobs
+multipart/form-data: projectId, file
+
+GET /api/jobs?projectId=&status=
+
+GET /api/jobs/:id
+
+GET /api/jobs/:id/result
+
+DB schema (minimum)
+
+users(id, email, passwordHash, role, createdAt)
+
+projects(id, name, description, createdAt)
+
+jobs(id, projectId, userId, status, filename, filepath, createdAt, startedAt, completedAt, error)
+
+results(id, jobId, payloadJson, createdAt)
+(payloadJson can hold anything; we’ll define engine payload later)
+
+Offline engine integration (future-ready requirement)
+
+Add an internal server hook endpoint (for local engine only):
+
+POST /api/internal/jobs/:id/complete with payloadJson
+
+Protected by a shared secret (ENGINE_TOKEN) and/or localhost-only
+
+Do NOT expose engine directly to the internet
+
+Dev/prod requirements
+
+Dev:
+
+npm run dev runs both client + server (concurrently)
+
+Prod:
+
+npm run build builds client
+
+npm start serves API + static PWA from server on a single port
+
+Deliverables
+
+Full repo with client/ and server/
+
+README with:
+
+env vars
+
+how to run dev/prod locally
+
+how to deploy on Windows
+
+Minimal seed data option (admin user + sample project)
