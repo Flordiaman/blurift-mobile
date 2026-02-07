@@ -1,11 +1,7 @@
 const CACHE_NAME = 'blurift-cache-v1';
 const ASSETS_TO_CACHE = [
   '/',
-  '/index.html',
   '/manifest.webmanifest',
-  '/bg-json.png',
-  '/assets/mascot-header.png',
-  '/assets/mascot-feed.png',
   '/icons/icon-192.png',
   '/icons/icon-512.png'
 ];
@@ -13,16 +9,17 @@ const ASSETS_TO_CACHE = [
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => {
-      return cache.addAll(ASSETS_TO_CACHE);
+      return cache.addAll(ASSETS_TO_CACHE).catch(() => {});
     })
   );
 });
 
 self.addEventListener('fetch', (event) => {
+  if (event.request.method !== 'GET') return;
   event.respondWith(
     caches.match(event.request).then((response) => {
       return response || fetch(event.request);
-    })
+    }).catch(() => fetch(event.request))
   );
 });
 
