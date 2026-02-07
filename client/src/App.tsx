@@ -3,7 +3,6 @@ import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import GamesPage from "@/pages/GamesPage";
-import DesignReview from "@/pages/DesignReview";
 
 function App() {
   return (
@@ -11,7 +10,8 @@ function App() {
         <Toaster />
         <Switch>
           <Route path="/" component={GamesPage} />
-          <Route path="/review" component={DesignReview} />
+          {/* Fallback to GamesPage for simple SPA feel */}
+          <Route component={GamesPage} /> 
         </Switch>
     </QueryClientProvider>
   );

@@ -39,8 +39,9 @@ export default function GamesPage() {
             <GameTile key={game.gameId} game={game} />
           ))}
           
-          <div className="text-center py-8 opacity-50">
-            <p className="text-[10px] text-gray-400 uppercase tracking-widest">No more games today</p>
+          <div className="text-center py-12 opacity-50 space-y-2">
+             <div className="w-12 h-1 bg-gray-200 mx-auto rounded-full"></div>
+             <p className="text-[10px] text-gray-400 uppercase tracking-widest">End of Feed</p>
           </div>
         </main>
       </div>
