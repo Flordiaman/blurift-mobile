@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { GameTile } from "@/components/GameTile";
 import { apiFetch } from "@/lib/api";
-import { ChevronLeft, ChevronRight, Calendar, Settings } from "lucide-react";
+import { ChevronLeft, ChevronRight, Calendar, Settings, Users } from "lucide-react";
 import { useState } from "react";
 import { Link } from "wouter";
 
@@ -44,6 +44,13 @@ export default function GamesPage() {
             <h2 className="text-gray-400 font-mono text-xs tracking-widest uppercase">
               NBA &gt; GAMES
             </h2>
+            <Link
+              href="/teams"
+              className="p-1.5 rounded-full hover:bg-gray-100 text-gray-400 transition-colors"
+              data-testid="link-teams"
+            >
+              <Users size={16} />
+            </Link>
             <Link
               href="/admin"
               className="p-1.5 rounded-full hover:bg-gray-100 text-gray-400 transition-colors"
