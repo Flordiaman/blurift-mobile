@@ -95,11 +95,9 @@ export function GameTile({ game }: GameTileProps) {
           </div>
       </div>
       
-      {/* OVERLAY: OLLAMA SLEEVE TEXT (Sewn into shirt) */}
-      <div className="absolute top-[48%] right-[26%] z-10 opacity-80 transform rotate-[100deg] pointer-events-none">
-          <span className="font-black text-white text-sm tracking-[0.2em] drop-shadow-sm" style={{ fontFamily: 'Arial, sans-serif' }}>
-            OLLAMA
-          </span>
+      {/* OVERLAY: OLLAMA LOGO (Shoulder Patch) */}
+      <div className="absolute top-[52%] left-[28%] z-10 w-[8%] opacity-90 transform -rotate-12 mix-blend-multiply pointer-events-none">
+          <img src="/assets/ollama-logo.png" alt="Ollama" className="w-full h-full object-contain filter contrast-125" />
       </div>
       
        {/* OVERLAY: PICK NAME (Lower - Yellow Box) */}
