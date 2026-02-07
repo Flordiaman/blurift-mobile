@@ -1,0 +1,311 @@
+PROJECT NAME
+Blurift Mobile (Public-Facing Production Application)
+
+THIS IS NOT A DEMO.
+THIS IS NOT A PROTOTYPE.
+THIS IS NOT A SAMPLE APP.
+
+THIS IS A FULL PRODUCTION APPLICATION INTENDED TO RUN AT SCALE.
+
+READ EVERY SECTION CAREFULLY. DO NOT SKIP ANY PART.
+
+==================================================
+HIGH-LEVEL EXPLANATION (SIMPLE TERMS)
+==================================================
+
+There are TWO separate applications on the SAME Windows computer.
+
+Application #1: Blurift Core
+- Runs OFFLINE / INTERNAL ONLY
+- Is NOT visible to the public
+- Owns ALL databases
+- Writes ALL data
+- Already exists
+- WILL NOT BE MODIFIED
+
+Application #2: Blurift Mobile (THIS APP)
+- This is what people see on the internet
+- This app is PUBLIC-FACING
+- This app runs ON TOP OF Blurift Core
+- This app ONLY READS data
+- This app NEVER writes data
+- This app must be safe, stable, and production-ready
+
+Blurift Mobile is like a TV screen.
+Blurift Core is like the computer behind the TV.
+The TV NEVER edits the computer.
+
+==================================================
+ABSOLUTE NON-NEGOTIABLE RULES
+==================================================
+
+- DO NOT create demo content
+- DO NOT include sample data
+- DO NOT include placeholder logos
+- DO NOT include mock APIs
+- DO NOT include fake branding
+- DO NOT include Replit-specific behavior
+- DO NOT include hidden setup steps
+- DO NOT require manual file editing
+- DO NOT remove features to reduce size
+- DO NOT create or modify databases
+
+If something is missing:
+- Show a clear error message
+- Do NOT substitute fake or demo data
+
+==================================================
+RUNTIME ENVIRONMENT (WINDOWS)
+==================================================
+
+This app MUST run on:
+- Windows 10 / Windows 11
+- PowerShell or CMD
+- Node.js (standard LTS)
+
+This app MUST NOT rely on:
+- Linux-only behavior
+- Bash scripts
+- Replit file paths
+- Replit runtime assumptions
+
+==================================================
+PORT AND NETWORKING
+==================================================
+
+- The app MUST listen on PORT 5000
+- The app MUST bind to 0.0.0.0
+- The app MUST work behind Cloudflare Tunnel
+- The app MUST respond correctly when accessed via blurift.com
+
+==================================================
+HOW THIS APP GETS DATA (VERY IMPORTANT)
+==================================================
+
+This app reads data from databases created by Blurift Core.
+
+These databases ALREADY EXIST.
+
+EXAMPLE DATABASE LOCATIONS (WINDOWS):
+- E:\Blurift\src\nba.sqlite
+- E:\Blurift\server\markets.sqlite
+
+These paths are PROVIDED.
+They are NOT suggestions.
+They are NOT optional.
+They are NOT to be changed internally.
+
+==================================================
+DATABASE ACCESS RULES (CRITICAL)
+==================================================
+
+1) This app MUST open databases in READ-ONLY mode
+2) This app MUST NOT:
+   - create databases
+   - copy databases
+   - move databases
+   - migrate schemas
+   - alter tables
+3) This app MUST NOT write ANY data to these databases
+4) This app MUST NOT store databases in:
+   - dist
+   - build
+   - client/dist
+   - .vite
+   - cache
+   - tmp
+   - logs
+
+==================================================
+SQLITE SAFETY RULES
+==================================================
+
+Because another app is writing to the databases:
+
+- Use WAL mode (or verify WAL is enabled)
+- Set busy_timeout >= 5000ms
+- Retry on transient locks
+- All queries must be SELECT only
+- No schema changes
+- No migrations
+
+If the database is locked:
+- Retry OR return a clean error
+- Do NOT crash
+- Do NOT show stack traces to users
+
+==================================================
+CONFIGURATION (NO FILE EDITING)
+==================================================
+
+I DO NOT want to edit files to run this app.
+
+Rules:
+- Provide .env.example for reference ONLY
+- Do NOT require copying or editing .env
+- Use safe defaults:
+  - PORT defaults to 5000
+- If required environment variables are missing:
+  - Show a clear message:
+    "Missing env vars: NBA_DB_PATH, MARKETS_DB_PATH"
+  - Do NOT crash
+  - Do NOT use demo data
+
+==================================================
+ADMIN PANEL (LIMITED AND SAFE)
+==================================================
+
+Provide a SMALL admin page for configuration ONLY.
+
+Purpose:
+- Allow me to change WHICH TABLE or VIEW is used for each dataset
+- WITHOUT editing code
+
+Examples:
+- games_source = v_games_public
+- players_source = v_players_public
+- boxscores_source = v_boxscores_live
+
+ADMIN RULES:
+1) Admin panel must NOT write to core databases
+2) Admin panel must store config in its OWN config DB or config file
+3) Admin panel must validate:
+   - table/view exists
+   - required columns exist
+4) Admin panel must provide:
+   - test query (preview 5 rows)
+   - rollback to last known good config
+
+SECURITY:
+- Admin panel must require login
+- Local authentication only
+- No SMTP required
+- No placeholder credentials
+- First-run admin setup allowed via localhost only
+
+==================================================
+ASSETS (NBA LOGOS)
+==================================================
+
+- ALL 30 NBA team logos MUST be included
+- Logos MUST be stored locally
+- Logos MUST work offline
+- Logos MUST be correctly mapped to teams
+- DO NOT use:
+  - Tesla logos
+  - generic icons
+  - placeholder images
+  - external CDN links
+
+If a logo is missing:
+- Log a warning
+- Show a neutral fallback
+- DO NOT show unrelated branding
+
+==================================================
+PRODUCTION-ONLY BUILD
+==================================================
+
+This app MUST behave like a real production app.
+
+- NO demo pages
+- NO mock data
+- NO fake markets
+- NO sample games
+- NO placeholder text
+
+If real data is unavailable:
+- Display "No data available"
+- Do NOT display demo content
+
+Any folder or file named:
+- demo
+- sample
+- mock
+- placeholder
+
+MUST NOT exist in the shipped repo.
+
+==================================================
+PACKAGE.JSON REQUIREMENTS (ROOT)
+==================================================
+
+The ROOT package.json MUST include:
+
+- npm run setup
+  → installs ALL dependencies
+
+- npm run build
+  → builds frontend ONCE
+
+- npm start
+  → starts production server on port 5000
+
+- npm run dev
+  → optional
+
+==================================================
+WHAT MUST NOT BE SHIPPED
+==================================================
+
+DO NOT include in the repo:
+- node_modules
+- client/node_modules
+- dist
+- build
+- client/dist
+- .vite
+- cache
+- tmp
+- logs
+- coverage
+
+Ship CLEAN SOURCE ONLY.
+
+==================================================
+DELIVERY METHOD
+==================================================
+
+- Deliver the FULL app via a GitHub repository
+- Repo must include ALL code and ALL assets
+- Do NOT strip features to reduce size
+
+If size limits exist:
+- Deliver multiple folders or archives
+- I will merge them manually
+- The app MUST still run normally after merge
+
+==================================================
+EXACT RUN STEPS (WINDOWS)
+==================================================
+
+After I download or clone the repo:
+
+1) Unzip / place folder on my drive
+2) Open folder in VS Code
+3) Run:
+   npm run setup
+   npm run build
+   npm start
+4) Visit:
+   http://localhost:5000
+5) Expose publicly via Cloudflare Tunnel
+
+NO OTHER STEPS.
+NO FILE EDITING.
+NO WORKAROUNDS.
+
+==================================================
+ACCEPTANCE CONDITIONS
+==================================================
+
+The delivery is ONLY accepted if:
+
+- No demo content exists
+- No placeholder assets exist
+- All NBA logos render correctly
+- Databases remain external and unchanged
+- App survives restarts
+- App runs on Windows
+- App runs on port 5000
+- App is production-ready

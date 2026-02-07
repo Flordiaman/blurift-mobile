@@ -1,0 +1,36 @@
+import type { NBATeam } from "./types";
+
+export const NBA_TEAMS: NBATeam[] = [
+  { code: "ATL", name: "Hawks", city: "Atlanta", conference: "East", division: "Southeast", logoFile: "ATL.svg" },
+  { code: "BOS", name: "Celtics", city: "Boston", conference: "East", division: "Atlantic", logoFile: "BOS.svg" },
+  { code: "BKN", name: "Nets", city: "Brooklyn", conference: "East", division: "Atlantic", logoFile: "BKN.svg" },
+  { code: "CHA", name: "Hornets", city: "Charlotte", conference: "East", division: "Southeast", logoFile: "CHA.svg" },
+  { code: "CHI", name: "Bulls", city: "Chicago", conference: "East", division: "Central", logoFile: "CHI.svg" },
+  { code: "CLE", name: "Cavaliers", city: "Cleveland", conference: "East", division: "Central", logoFile: "CLE.svg" },
+  { code: "DAL", name: "Mavericks", city: "Dallas", conference: "West", division: "Southwest", logoFile: "DAL.svg" },
+  { code: "DEN", name: "Nuggets", city: "Denver", conference: "West", division: "Northwest", logoFile: "DEN.svg" },
+  { code: "DET", name: "Pistons", city: "Detroit", conference: "East", division: "Central", logoFile: "DET.svg" },
+  { code: "GSW", name: "Warriors", city: "Golden State", conference: "West", division: "Pacific", logoFile: "GSW.svg" },
+  { code: "HOU", name: "Rockets", city: "Houston", conference: "West", division: "Southwest", logoFile: "HOU.svg" },
+  { code: "IND", name: "Pacers", city: "Indiana", conference: "East", division: "Central", logoFile: "IND.svg" },
+  { code: "LAC", name: "Clippers", city: "Los Angeles", conference: "West", division: "Pacific", logoFile: "LAC.svg" },
+  { code: "LAL", name: "Lakers", city: "Los Angeles", conference: "West", division: "Pacific", logoFile: "LAL.svg" },
+  { code: "MEM", name: "Grizzlies", city: "Memphis", conference: "West", division: "Southwest", logoFile: "MEM.svg" },
+  { code: "MIA", name: "Heat", city: "Miami", conference: "East", division: "Southeast", logoFile: "MIA.svg" },
+  { code: "MIL", name: "Bucks", city: "Milwaukee", conference: "East", division: "Central", logoFile: "MIL.svg" },
+  { code: "MIN", name: "Timberwolves", city: "Minnesota", conference: "West", division: "Northwest", logoFile: "MIN.svg" },
+  { code: "NOP", name: "Pelicans", city: "New Orleans", conference: "West", division: "Southwest", logoFile: "NOP.svg" },
+  { code: "NYK", name: "Knicks", city: "New York", conference: "East", division: "Atlantic", logoFile: "NYK.svg" },
+  { code: "OKC", name: "Thunder", city: "Oklahoma City", conference: "West", division: "Northwest", logoFile: "OKC.svg" },
+  { code: "ORL", name: "Magic", city: "Orlando", conference: "East", division: "Southeast", logoFile: "ORL.svg" },
+  { code: "PHI", name: "76ers", city: "Philadelphia", conference: "East", division: "Atlantic", logoFile: "PHI.svg" },
+  { code: "PHX", name: "Suns", city: "Phoenix", conference: "West", division: "Pacific", logoFile: "PHX.svg" },
+  { code: "POR", name: "Trail Blazers", city: "Portland", conference: "West", division: "Northwest", logoFile: "POR.svg" },
+  { code: "SAC", name: "Kings", city: "Sacramento", conference: "West", division: "Pacific", logoFile: "SAC.svg" },
+  { code: "SAS", name: "Spurs", city: "San Antonio", conference: "West", division: "Southwest", logoFile: "SAS.svg" },
+  { code: "TOR", name: "Raptors", city: "Toronto", conference: "East", division: "Atlantic", logoFile: "TOR.svg" },
+  { code: "UTA", name: "Jazz", city: "Utah", conference: "West", division: "Northwest", logoFile: "UTA.svg" },
+  { code: "WAS", name: "Wizards", city: "Washington", conference: "East", division: "Southeast", logoFile: "WAS.svg" },
+];
+
+export const TEAM_MAP = new Map(NBA_TEAMS.map((t) => [t.code, t]));
