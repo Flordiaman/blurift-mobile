@@ -56,11 +56,11 @@ export default function LandingPage() {
           alt="Ollama peeking"
           className="absolute z-10"
           style={{
-            top: "55%",
-            left: "24%",
+            top: "56%",
+            left: "27%",
             width: "6%",
             height: "auto",
-            transform: "rotate(-15deg)",
+            transform: "rotate(20deg)",
           }}
           data-testid="img-ollama-peek"
         />
