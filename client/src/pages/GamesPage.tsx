@@ -1,8 +1,10 @@
 import { GAMES } from "@/lib/mockData";
 import { GameTile } from "@/components/GameTile";
-import { ChevronLeft, ChevronRight, Calendar, Download } from "lucide-react";
+import { useAuth } from "@/lib/auth";
+import { ChevronLeft, ChevronRight, Calendar, LogOut } from "lucide-react";
 
 export default function GamesPage() {
+  const { user, logout } = useAuth();
   const today = new Date().toLocaleDateString("en-US", { weekday: 'short', month: 'short', day: 'numeric' }).toUpperCase();
 
   return (
@@ -14,19 +16,18 @@ export default function GamesPage() {
         {/* Header */}
         <header className="sticky top-0 bg-white/95 backdrop-blur-sm border-b border-gray-100 px-4 py-3 flex items-center justify-between z-50">
           <h1 className="font-black text-2xl tracking-tighter text-blue-500" style={{ fontFamily: 'Permanent Marker, cursive' }}>BLURIFT</h1>
-          <h2 className="text-gray-400 font-mono text-xs tracking-widest uppercase">NBA &gt; GAMES</h2>
+          <div className="flex items-center gap-3">
+            <h2 className="text-gray-400 font-mono text-xs tracking-widest uppercase">NBA &gt; GAMES</h2>
+            <button
+              onClick={logout}
+              className="p-1.5 rounded-full hover:bg-gray-100 text-gray-400 transition-colors"
+              title={`Signed in as ${user?.role}`}
+              data-testid="button-logout"
+            >
+              <LogOut size={16} />
+            </button>
+          </div>
         </header>
-
-        {/* Download Banner */}
-        <a 
-          href="/blurift-project.tar.gz" 
-          download="blurift-project.tar.gz"
-          className="mx-4 mt-4 flex items-center justify-center gap-2 bg-black text-white font-bold py-3 px-4 rounded-xl border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,0.3)] active:translate-y-1 active:shadow-none transition-all"
-          data-testid="button-download"
-        >
-          <Download size={18} />
-          <span>DOWNLOAD PROJECT (.tar.gz)</span>
-        </a>
 
         {/* Date Selector */}
         <div className="bg-gray-50/80 backdrop-blur-sm px-4 py-3 flex items-center justify-between border-b border-gray-100 sticky top-[60px] z-40 mb-4 mt-4">

@@ -2,6 +2,12 @@ import express, { type Request, Response, NextFunction } from "express";
 import { registerRoutes } from "./routes";
 import { serveStatic } from "./static";
 import { createServer } from "http";
+import { ensureDbReady } from "./db";
+import session from "express-session";
+import cookieParser from "cookie-parser";
+import { csrfProtection, csrfToken } from "./middleware/csrf";
+import BetterSqlite3 from "better-sqlite3";
+import BetterSqlite3SessionStore from "better-sqlite3-session-store";
 
 const app = express();
 const httpServer = createServer(app);
@@ -21,6 +27,44 @@ app.use(
 );
 
 app.use(express.urlencoded({ extended: false }));
+app.use(cookieParser());
+
+// Session store using SQLite (portable, no external DB needed)
+const sessionDbPath = process.env.DB_PATH
+  ? process.env.DB_PATH.replace(/\.db$/, "-sessions.db")
+  : "./data/blurift-sessions.db";
+
+const SqliteStore = BetterSqlite3SessionStore(session);
+const sessionDb = new BetterSqlite3(sessionDbPath);
+
+app.use(
+  session({
+    store: new SqliteStore({
+      client: sessionDb,
+      expired: { clear: true, intervalMs: 900000 },
+    }),
+    name: "blurift.sid",
+    secret: process.env.SESSION_SECRET || "change-me-in-production",
+    resave: false,
+    saveUninitialized: false,
+    cookie: {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === "production",
+      sameSite: "strict",
+      maxAge: 7 * 24 * 60 * 60 * 1000, // 7 days
+    },
+  }),
+);
+
+// CSRF protection
+app.use(csrfToken);
+app.use("/api", (req, res, next) => {
+  // Skip CSRF for internal engine endpoints (uses token auth)
+  if (req.path.startsWith("/api/internal/")) return next();
+  // Skip CSRF for auth register/login (first setup / no cookie yet)
+  if (req.path === "/api/auth/register" || req.path === "/api/auth/login") return next();
+  csrfProtection(req, res, next);
+});
 
 export function log(message: string, source = "express") {
   const formattedTime = new Date().toLocaleTimeString("en-US", {
@@ -60,6 +104,7 @@ app.use((req, res, next) => {
 });
 
 (async () => {
+  await ensureDbReady();
   await registerRoutes(httpServer, app);
 
   app.use((err: any, _req: Request, res: Response, next: NextFunction) => {

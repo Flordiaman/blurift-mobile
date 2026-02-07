@@ -42,3 +42,12 @@ waitForPort = 5000
 [agent]
 stack = "MOCKUP_JS"
 mockupState = "FULLSTACK"
+
+[userenv]
+
+[userenv.shared]
+ENGINE_TOKEN = "dev-engine-token-change-me"
+ENGINE_ALLOWED_IPS = "127.0.0.1,::1,::ffff:127.0.0.1"
+UPLOAD_DIR = "./server/uploads"
+MAX_FILE_SIZE_MB = "50"
+DB_PATH = "./data/blurift.db"
