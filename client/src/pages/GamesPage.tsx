@@ -1,6 +1,6 @@
 import { GAMES } from "@/lib/mockData";
 import { GameTile } from "@/components/GameTile";
-import { ChevronLeft, ChevronRight, Calendar } from "lucide-react";
+import { ChevronLeft, ChevronRight, Calendar, Download } from "lucide-react";
 
 export default function GamesPage() {
   const today = new Date().toLocaleDateString("en-US", { weekday: 'short', month: 'short', day: 'numeric' }).toUpperCase();
@@ -17,8 +17,19 @@ export default function GamesPage() {
           <h2 className="text-gray-400 font-mono text-xs tracking-widest uppercase">NBA &gt; GAMES</h2>
         </header>
 
+        {/* Download Banner */}
+        <a 
+          href="/blurift-project.tar.gz" 
+          download="blurift-project.tar.gz"
+          className="mx-4 mt-4 flex items-center justify-center gap-2 bg-black text-white font-bold py-3 px-4 rounded-xl border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,0.3)] active:translate-y-1 active:shadow-none transition-all"
+          data-testid="button-download"
+        >
+          <Download size={18} />
+          <span>DOWNLOAD PROJECT (.tar.gz)</span>
+        </a>
+
         {/* Date Selector */}
-        <div className="bg-gray-50/80 backdrop-blur-sm px-4 py-3 flex items-center justify-between border-b border-gray-100 sticky top-[60px] z-40 mb-4">
+        <div className="bg-gray-50/80 backdrop-blur-sm px-4 py-3 flex items-center justify-between border-b border-gray-100 sticky top-[60px] z-40 mb-4 mt-4">
            <button className="p-1 rounded-full hover:bg-gray-200 text-gray-400 transition-colors">
              <ChevronLeft size={20} />
            </button>
