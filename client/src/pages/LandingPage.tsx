@@ -54,13 +54,12 @@ export default function LandingPage() {
         <img
           src="/assets/ollama-logo.png"
           alt="Ollama peeking"
-          className="absolute animate-[peek_2s_ease-in-out_infinite]"
+          className="absolute"
           style={{
-            bottom: "18%",
-            right: "2%",
+            top: "40%",
+            left: "-4%",
             width: "14%",
             height: "auto",
-            transformOrigin: "bottom right",
           }}
           data-testid="img-ollama-peek"
         />
@@ -72,12 +71,6 @@ export default function LandingPage() {
         </div>
       </div>
 
-      <style>{`
-        @keyframes peek {
-          0%, 100% { transform: translateX(30%) rotate(5deg); }
-          50% { transform: translateX(0%) rotate(-3deg); }
-        }
-      `}</style>
     </div>
   );
 }
