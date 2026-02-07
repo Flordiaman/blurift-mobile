@@ -54,11 +54,11 @@ export default function LandingPage() {
         <img
           src="/assets/ollama-logo.png"
           alt="Ollama peeking"
-          className="absolute"
+          className="absolute z-10"
           style={{
-            top: "40%",
-            left: "-4%",
-            width: "14%",
+            top: "55%",
+            right: "-6%",
+            width: "18%",
             height: "auto",
           }}
           data-testid="img-ollama-peek"
