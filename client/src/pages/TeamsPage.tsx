@@ -26,7 +26,7 @@ export default function TeamsPage() {
     <div className="min-h-screen bg-white pb-8">
       <div className="max-w-2xl mx-auto">
         <header className="sticky top-0 bg-white/95 backdrop-blur-sm border-b border-gray-100 px-4 py-3 flex items-center gap-3 z-50">
-          <Link href="/" className="text-blue-500" data-testid="link-back">
+          <Link href="/games" className="text-blue-500" data-testid="link-back">
             <ArrowLeft size={20} />
           </Link>
           <h1

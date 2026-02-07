@@ -12,7 +12,7 @@ export default function NotFound() {
         <p className="text-sm text-gray-600 mb-4">
           The page you're looking for doesn't exist.
         </p>
-        <Link href="/" className="text-blue-500 text-sm font-bold" data-testid="link-home">
+        <Link href="/games" className="text-blue-500 text-sm font-bold" data-testid="link-home">
           Go to Games
         </Link>
       </div>

@@ -141,7 +141,7 @@ export default function AdminPage() {
     return (
       <div className="min-h-screen bg-gray-50 flex items-center justify-center p-4">
         <div className="w-full max-w-sm bg-white rounded-xl border border-gray-200 p-6">
-          <Link href="/" className="text-blue-500 text-sm flex items-center gap-1 mb-4"><ArrowLeft size={14} /> Back</Link>
+          <Link href="/games" className="text-blue-500 text-sm flex items-center gap-1 mb-4"><ArrowLeft size={14} /> Back</Link>
           <h1 className="text-xl font-bold mb-1">Admin Login</h1>
           {error && <div className="bg-red-50 border border-red-200 text-red-700 text-sm p-3 rounded-lg mb-4" data-testid="text-error">{error}</div>}
           <form onSubmit={handleLogin} className="space-y-4">
@@ -159,7 +159,7 @@ export default function AdminPage() {
       <div className="max-w-2xl mx-auto p-4">
         <div className="flex items-center justify-between mb-6">
           <div className="flex items-center gap-3">
-            <Link href="/" className="text-blue-500" data-testid="link-back"><ArrowLeft size={20} /></Link>
+            <Link href="/games" className="text-blue-500" data-testid="link-back"><ArrowLeft size={20} /></Link>
             <h1 className="text-xl font-bold">Admin Panel</h1>
           </div>
           <button onClick={loadConfig} className="text-gray-400 hover:text-gray-600" data-testid="button-refresh"><RefreshCw size={18} /></button>
