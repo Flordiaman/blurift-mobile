@@ -95,6 +95,11 @@ export function GameTile({ game }: GameTileProps) {
           </div>
       </div>
       
+      {/* OVERLAY: OLLAMA LOGO (Shoulder Patch) */}
+      <div className="absolute top-[52%] left-[28%] z-10 w-[8%] opacity-90 transform -rotate-12 mix-blend-multiply pointer-events-none">
+          <img src="/assets/ollama-logo.png" alt="Ollama" className="w-full h-full object-contain filter contrast-125" />
+      </div>
+      
        {/* OVERLAY: PICK NAME (Lower - Yellow Box) */}
       <div className="absolute top-[58%] left-1/2 -translate-x-1/2 z-20 w-full text-center">
           <span className="inline-block bg-yellow-300 text-black font-black text-xl px-4 py-1.5 transform -rotate-2 border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
