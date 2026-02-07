@@ -60,6 +60,7 @@ export default function LandingPage() {
             left: "24%",
             width: "6%",
             height: "auto",
+            transform: "rotate(-15deg)",
           }}
           data-testid="img-ollama-peek"
         />
