@@ -51,20 +51,6 @@ export default function LandingPage() {
           data-testid="button-enter-eye-right"
         />
 
-        <img
-          src="/assets/ollama-logo.png"
-          alt="Ollama peeking"
-          className="absolute z-10"
-          style={{
-            top: "56%",
-            left: "27%",
-            width: "6%",
-            height: "auto",
-            transform: "rotate(20deg)",
-          }}
-          data-testid="img-ollama-peek"
-        />
-
         <div className="absolute bottom-4 left-1/2 -translate-x-1/2 animate-pulse">
           <span className="text-[10px] text-gray-400 font-mono tracking-widest uppercase bg-white/80 px-3 py-1 rounded-full">
             tap eye to enter
