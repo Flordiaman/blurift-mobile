@@ -15,11 +15,11 @@ export default function LandingPage() {
       className={`min-h-screen bg-white flex flex-col items-center justify-center relative overflow-hidden transition-opacity duration-500 ${tapped ? "opacity-0" : "opacity-100"}`}
       data-testid="landing-page"
     >
-      <div className="relative w-full max-w-md mx-auto">
+      <div className="relative w-full max-w-md mx-auto border-4 border-black rounded-xl overflow-hidden shadow-2xl">
         <img
           src="/assets/landing-original.png"
           alt="Blurift Mascot"
-          className="w-full h-auto"
+          className="w-full h-auto block"
           data-testid="img-mascot"
         />
 
@@ -27,8 +27,8 @@ export default function LandingPage() {
           onClick={handleEyeClick}
           className="absolute cursor-pointer bg-transparent border-none outline-none focus:outline-none hover:scale-110 transition-transform duration-200 active:scale-95"
           style={{
-            top: "28%",
-            left: "43%",
+            top: "33%",
+            left: "40%",
             width: "8%",
             height: "5%",
             borderRadius: "50%",
@@ -41,8 +41,8 @@ export default function LandingPage() {
           onClick={handleEyeClick}
           className="absolute cursor-pointer bg-transparent border-none outline-none focus:outline-none hover:scale-110 transition-transform duration-200 active:scale-95"
           style={{
-            top: "28%",
-            left: "52%",
+            top: "33%",
+            left: "50%",
             width: "8%",
             height: "5%",
             borderRadius: "50%",
@@ -57,7 +57,6 @@ export default function LandingPage() {
           </span>
         </div>
       </div>
-
     </div>
   );
 }
