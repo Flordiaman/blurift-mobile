@@ -6,26 +6,19 @@ export default function GamesPage() {
   const today = new Date().toLocaleDateString("en-US", { weekday: 'short', month: 'short', day: 'numeric' }).toUpperCase();
 
   return (
-    <div className="min-h-screen pb-safe-area-bottom">
-      {/* Background Texture */}
-      <div 
-        className="fixed inset-0 pointer-events-none opacity-[0.03] z-0"
-        style={{ backgroundImage: "url('/bg-json.png')", backgroundSize: "300px" }}
-      />
+    <div className="min-h-screen bg-white pb-safe-area-bottom">
       
       {/* Content Container */}
       <div className="relative z-10 max-w-md mx-auto min-h-screen flex flex-col">
         
         {/* Header */}
         <header className="sticky top-0 bg-white/95 backdrop-blur-sm border-b border-gray-100 px-4 py-3 flex items-center justify-between z-50">
-          <div className="flex items-center gap-2">
-             <img src="/assets/mascot-header.png" alt="Blurift" className="h-8 w-auto object-contain" />
-          </div>
-          <h1 className="text-gray-400 font-mono text-xs tracking-widest uppercase">NBA &gt; GAMES</h1>
+          <h1 className="font-black text-2xl tracking-tighter text-blue-500" style={{ fontFamily: 'Permanent Marker, cursive' }}>BLURIFT</h1>
+          <h2 className="text-gray-400 font-mono text-xs tracking-widest uppercase">NBA &gt; GAMES</h2>
         </header>
 
         {/* Date Selector */}
-        <div className="bg-gray-50/80 backdrop-blur-sm px-4 py-3 flex items-center justify-between border-b border-gray-100 sticky top-[53px] z-40">
+        <div className="bg-gray-50/80 backdrop-blur-sm px-4 py-3 flex items-center justify-between border-b border-gray-100 sticky top-[60px] z-40 mb-4">
            <button className="p-1 rounded-full hover:bg-gray-200 text-gray-400 transition-colors">
              <ChevronLeft size={20} />
            </button>
@@ -47,7 +40,6 @@ export default function GamesPage() {
           ))}
           
           <div className="text-center py-8 opacity-50">
-            <img src="/assets/mascot-header.png" alt="Blurift" className="h-6 w-auto mx-auto mb-2 grayscale opacity-50" />
             <p className="text-[10px] text-gray-400 uppercase tracking-widest">No more games today</p>
           </div>
         </main>

@@ -7,92 +7,87 @@ interface GameTileProps {
 
 export function GameTile({ game }: GameTileProps) {
   const isHomePick = game.pickTeamCode === game.homeTeam.code;
-  const pickTeam = isHomePick ? game.homeTeam : game.awayTeam;
-  
-  // Color logic based on Result
   const isWin = game.resultLetter === 'W';
-  const monitorColor = isWin ? "text-green-600 border-green-600" : "text-red-600 border-red-600";
-  const screenBg = isWin ? "bg-green-100" : "bg-red-100";
+  
+  // Dynamic color for W/L
+  const resultColor = isWin ? "text-green-500" : "text-red-600";
+  const pickTeam = isHomePick ? game.homeTeam : game.awayTeam;
 
   return (
-    <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-4 relative overflow-hidden mb-4">
-      {/* Team Header */}
-      <div className="flex justify-between items-center mb-4 px-2">
-        <div className="flex flex-col items-center w-1/3">
-           <div className="h-12 w-12 flex items-center justify-center mb-1">
-             <img src={game.awayTeam.logoUrl} alt={game.awayTeam.code} className="max-h-full max-w-full object-contain" />
-           </div>
-           <span className="font-bold text-gray-800 text-sm tracking-tighter">{game.awayTeam.code}</span>
-           <span className="text-xs text-gray-400 font-mono">{game.awayTeam.record}</span>
-        </div>
+    <div className="relative w-full aspect-[2/3] max-w-[400px] mx-auto mb-8 shadow-2xl rounded-xl overflow-hidden bg-white">
+      {/* 
+        THE BACKGROUND ARTWORK 
+        This is the foundation. Everything else is overlayed on top.
+      */}
+      <img 
+        src="/assets/mascot-clean.png" 
+        alt="Background" 
+        className="absolute inset-0 w-full h-full object-cover z-0"
+      />
 
-        <div className="text-gray-300 font-black text-xl italic">VS</div>
-
-        <div className="flex flex-col items-center w-1/3">
-           <div className="h-12 w-12 flex items-center justify-center mb-1">
-             <img src={game.homeTeam.logoUrl} alt={game.homeTeam.code} className="max-h-full max-w-full object-contain" />
-           </div>
-           <span className="font-bold text-gray-800 text-sm tracking-tighter">{game.homeTeam.code}</span>
-           <span className="text-xs text-gray-400 font-mono">{game.homeTeam.record}</span>
-        </div>
-      </div>
-
-      {/* Monitors Section */}
-      <div className="flex justify-center items-end gap-2 mb-4 relative z-10">
-        {/* Left Monitor (Away) */}
-        <div className="flex flex-col items-center">
-            {/* Monitor Frame */}
-            <div className={cn("w-24 h-20 border-4 rounded-lg flex items-center justify-center relative bg-white shadow-md", isHomePick ? "border-gray-300" : monitorColor)}>
-                <div className={cn("absolute inset-1 rounded flex items-center justify-center", !isHomePick ? screenBg : "bg-gray-100")}>
-                    {!isHomePick && (
-                         <span className={cn("font-black text-5xl transform -rotate-2 drop-shadow-sm", isWin ? "text-green-600" : "text-red-600")}>
-                             {game.resultLetter}
-                         </span>
-                    )}
-                </div>
-            </div>
-             {/* Stand */}
-            <div className="w-8 h-3 bg-gray-300 rounded-b-lg"></div>
-            <div className="w-12 h-1 bg-gray-300 rounded-full mt-0.5"></div>
-        </div>
-
-        {/* Mascot Center - Overlay */}
-        <div className="absolute bottom-0 left-1/2 transform -translate-x-1/2 translate-y-2 z-20 w-24 pointer-events-none">
-             {/* Using the feed mascot image */}
-             <img src="/assets/mascot-feed.png" alt="Mascot" className="w-full object-contain drop-shadow-xl" />
-        </div>
-
-        {/* Right Monitor (Home) */}
-        <div className="flex flex-col items-center">
-            {/* Monitor Frame */}
-            <div className={cn("w-24 h-20 border-4 rounded-lg flex items-center justify-center relative bg-white shadow-md", !isHomePick ? "border-gray-300" : monitorColor)}>
-                <div className={cn("absolute inset-1 rounded flex items-center justify-center", isHomePick ? screenBg : "bg-gray-100")}>
-                    {isHomePick && (
-                         <span className={cn("font-black text-5xl transform -rotate-2 drop-shadow-sm", isWin ? "text-green-600" : "text-red-600")}>
-                             {game.resultLetter}
-                         </span>
-                    )}
-                </div>
-            </div>
-             {/* Stand */}
-            <div className="w-8 h-3 bg-gray-300 rounded-b-lg"></div>
-            <div className="w-12 h-1 bg-gray-300 rounded-full mt-0.5"></div>
-        </div>
-      </div>
-
-      {/* Prediction Footer */}
-      <div className="bg-gray-50 rounded-lg p-3 text-center border border-gray-100 mt-2 relative z-0">
-         <div className="flex items-center justify-center gap-2 mb-1">
-            <span className="text-gray-500 font-medium text-sm">Blurift Pick:</span>
-            <span className={cn("font-black text-lg", isWin ? "text-green-600" : "text-red-500")}>{pickTeam.name.toUpperCase()}</span>
-         </div>
-         <div className="flex items-center justify-center gap-2">
-            <div className="h-2 w-24 bg-gray-200 rounded-full overflow-hidden">
-                <div className={cn("h-full rounded-full", isWin ? "bg-green-500" : "bg-red-500")} style={{ width: `${game.confidence}%` }}></div>
-            </div>
-            <span className="text-xs font-bold text-gray-600">{game.confidence}%</span>
+      {/* OVERLAY: TEAM LOGOS (Top Left & Right) */}
+      {/* Left Logo (Away Team) */}
+      <div className="absolute top-[18%] left-[8%] z-10 transform -rotate-12 drop-shadow-lg">
+         <div className="bg-white/90 p-1 rounded-full border-2 border-black w-14 h-14 flex items-center justify-center">
+            <img src={game.awayTeam.logoUrl} alt={game.awayTeam.code} className="w-full h-full object-contain" />
          </div>
       </div>
+
+      {/* Right Logo (Home Team) */}
+      <div className="absolute top-[18%] right-[8%] z-10 transform rotate-12 drop-shadow-lg">
+         <div className="bg-white/90 p-1 rounded-full border-2 border-black w-14 h-14 flex items-center justify-center">
+            <img src={game.homeTeam.logoUrl} alt={game.homeTeam.code} className="w-full h-full object-contain" />
+         </div>
+      </div>
+
+
+      {/* OVERLAY: MONITOR RESULTS (W / L) */}
+      
+      {/* Left Monitor Screen Area (approximate %) */}
+      <div className="absolute top-[32%] left-[6%] w-[28%] h-[14%] z-10 flex items-center justify-center">
+          {/* If pick is AWAY (left), show result here. Else show opponent result or blank? 
+              User sketch implies W/L goes on screens. Let's put W/L on the side of the WINNER.
+          */}
+          {!isHomePick && (
+            <span 
+              className={cn("font-black text-5xl transform -rotate-3 drop-shadow-[2px_2px_0px_rgba(0,0,0,1)]", resultColor)}
+              style={{ fontFamily: 'Permanent Marker, cursive' }}
+            >
+              {game.resultLetter}
+            </span>
+          )}
+      </div>
+
+      {/* Right Monitor Screen Area (approximate %) */}
+      <div className="absolute top-[32%] right-[6%] w-[28%] h-[14%] z-10 flex items-center justify-center">
+           {isHomePick && (
+            <span 
+              className={cn("font-black text-5xl transform rotate-2 drop-shadow-[2px_2px_0px_rgba(0,0,0,1)]", resultColor)}
+               style={{ fontFamily: 'Permanent Marker, cursive' }}
+            >
+              {game.resultLetter}
+            </span>
+          )}
+      </div>
+
+      {/* OVERLAY: PICK & CONFIDENCE (Bottom/Overlay on Shirt/Box?) 
+          User didn't explicitly mark this, but we need to show WHO the pick is.
+          Let's put a "sticker" on the Deepseek box or near it.
+      */}
+      <div className="absolute top-[55%] left-1/2 -translate-x-1/2 z-20 bg-black/80 backdrop-blur-sm px-4 py-1 rounded-full border border-white/20 shadow-xl">
+          <div className="flex items-center gap-2">
+            <span className="text-gray-400 text-[10px] font-mono uppercase tracking-widest">CONFIDENCE</span>
+            <span className={cn("text-lg font-black", resultColor)}>{game.confidence}%</span>
+          </div>
+      </div>
+      
+       {/* Pick Name Sticker */}
+      <div className="absolute top-[15%] left-1/2 -translate-x-1/2 z-20">
+          <span className="bg-yellow-300 text-black font-black text-xl px-3 py-1 transform -rotate-2 border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] block">
+            PICK: {pickTeam.name.toUpperCase()}
+          </span>
+      </div>
+
     </div>
   );
 }
