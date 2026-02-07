@@ -1,0 +1,95 @@
+Build a brand new mobile-first front-end for my private NBA predictions tool “Blurift”.
+
+NON-NEGOTIABLES:
+
+Do NOT build or modify any backend. Assume a backend already exists and will run privately on my home server.
+
+Do NOT add extra pages, dashboards, charts, tables, or stats.
+
+The app has ONE job: show today’s NBA games and Blurift’s single “truth” outcome for each game.
+
+Phone-first design (iPhone width). Must look perfect on mobile.
+
+Keep it extremely simple: logos + W/L + confidence. Nothing else.
+
+NO wordy explanations. NO “insights” panels. NO bubbles, slogans, or extra copy.
+
+STYLE:
+
+White background.
+
+Subtle “JSON wallpaper” background (light gray/blue text, low opacity), fixed behind everything.
+
+Graffiti/cartoon vibe, but clean and readable.
+
+Use my existing mascot character image(s) as the main visual theme.
+
+The mascot appears on the page and can show different “moods” (winning / losing), but it’s the same character.
+
+Keep the face style consistent with the uploaded mascot reference (big eyes, goofy grin, sketchy cartoon).
+
+Game cards should look like simple tiles (rounded corners, light shadow, minimal lines).
+
+THE ONLY PAGE: “NBA > Games”
+Layout:
+
+Top header: “NBA > Games”
+
+Date selector (today, yesterday, tomorrow OR a simple date picker)
+
+A vertical list of game tiles.
+Each game tile shows:
+
+Two monitor screens next to the mascot (or above him) like the reference mockup.
+
+Team logos ABOVE the monitor screens (home logo above right screen, away logo above left screen).
+
+Inside each monitor screen: a huge single letter “W” or “L” (centered).
+
+Under the monitors: “Confidence: 62%” (or similar).
+
+Under that: “Blurift Pick: [TEAM]” (or just the team logo highlighted).
+NO scores. NO spreads. NO totals. NO extra stats.
+
+DATA:
+
+For now, use mocked JSON data in the frontend (hardcoded array) shaped like:
+
+gameId
+
+awayTeam { name, code, logoUrl }
+
+homeTeam { name, code, logoUrl }
+
+pickTeamCode
+
+confidence (0-100)
+
+resultLetter (W/L)
+Later I will connect it to my backend.
+
+TECH:
+
+Use Vite + React.
+
+Use React Router only if needed, but preferably no routing at all (single page).
+
+Use CSS modules or simple CSS—keep it minimal.
+
+Make components: GamesPage, GameTile.
+
+Make it PWA-ready (add manifest + service worker) so it can be installed on a phone home screen.
+
+DELIVERABLES:
+
+Provide the full file tree and all code files.
+
+Ensure npm install and npm run dev works.
+
+Ensure npm run build outputs a static site in /dist.
+
+IMPORTANT:
+
+Do not invent real NBA game results. Use mock data placeholders.
+
+Keep everything clean, minimal, and mobile-optimized.
